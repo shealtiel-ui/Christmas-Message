@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Christmas Message For You 🎄</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 14px;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      color: #3f5144;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.85), transparent 30%),
+        linear-gradient(135deg, #f9dce5, #f7e9df 55%, #e9dff5);
+      overflow-x: hidden;
+    }
+    .snow {
+      position: fixed;
+      top: -12px;
+      z-index: -1;
+      color: rgba(255,255,255,.9);
+      font-size: 18px;
+      pointer-events: none;
+      user-select: none;
+      animation: snowfall linear infinite;
+    }
+    @keyframes snowfall {
+      to { transform: translateY(110vh) translateX(35px); }
+    }
+    .card {
+      width: min(100%, 440px);
+      padding: 30px 22px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 28px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 18px 55px rgba(44,78,55,.16);
+      backdrop-filter: blur(12px);
+      animation: appear .6s ease both;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tiny-heart { color: #b33d42; font-size: 28px; }
+    h1 { margin: 8px 0 10px; font-size: clamp(25px, 7vw, 32px); color: #28583d; }
+    p { line-height: 1.65; font-size: 15px; }
+    .question { margin: 8px 0 22px; font-size: 17px; }
+    .button-area {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      margin-top: 10px;
+      border-radius: 18px;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 25px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      touch-action: manipulation;
+    }
+    button:focus-visible { outline: 3px solid #9d6b88; outline-offset: 3px; }
+    #yesBtn {
+      color: white;
+      background: #b33d42;
+      box-shadow: 0 7px 16px rgba(179,61,66,.25);
+      z-index: 2;
+    }
+    #yesBtn:hover { background: #963238; transform: translateY(-2px); }
+    #noBtn {
+      color: #805d70;
+      background: #f2e7ed;
+      border: 1px solid #e8d3df;
+      z-index: 3;
+    }
+    #hint { min-height: 24px; margin: 16px 0 0; color: #9b393e; font-weight: 600; font-size: 14px; }
+    .hidden { display: none !important; }
+    .message-card { width: min(100%, 560px); }
+    .intro { color: #718675; margin-bottom: 18px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 22px 0;
+    }
+    .gallery img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid white;
+      box-shadow: 0 5px 14px rgba(90,55,75,.12);
+      transition: transform .25s;
+    }
+    .gallery img:hover { transform: translateY(-4px) rotate(-1deg); }
+    .letter {
+      padding: 18px;
+      text-align: left;
+      background: #fff8fb;
+      border: 1px solid #f3dce7;
+      border-radius: 18px;
+      white-space: pre-line;
+    }
+    .signature { text-align: right; color: #a33b40; font-weight: 700; margin-top: 14px; }
+    .again { margin-top: 18px; color: #fff; background: #386447; }
+    .again:hover { background: #a87594; }
+    @media (max-width: 380px) {
+      .card { padding: 25px 16px; }
+      .gallery img { height: 105px; }
+      button { padding: 11px 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" style="left:8%; animation-duration:9s;">❄</div>
+  <div class="snow" style="left:24%; animation-duration:12s; animation-delay:2s;">❅</div>
+  <div class="snow" style="left:48%; animation-duration:10s; animation-delay:1s;">❄</div>
+  <div class="snow" style="left:71%; animation-duration:13s; animation-delay:3s;">❅</div>
+  <div class="snow" style="left:90%; animation-duration:11s; animation-delay:4s;">❄</div>
+  <main>
+    <section class="card" id="questionCard">
+      <div class="tiny-heart">♡</div>
+      <h1>Something for you</h1>
+      <p class="question">Would you like to read the message?</p>
+      <div class="button-area" id="buttonArea">
+        <button id="yesBtn" type="button">Yes 🎁</button>
+        <button id="noBtn" type="button">Di diay ko🙄</button>
+      </div>
+      <p id="hint" aria-live="polite"></p>
+    </section>
+
+    <section class="card message-card hidden" id="messageCard">
+      <div class="tiny-heart">♥</div>
+      <h1>For my wife</h1>
+      <p class="intro">A message for my one and only baby.</p>
+
+      <div class="gallery">
+        <!-- Replace these image URLs with your own photos if you want. -->
+        <img src="Photo1.jpg" alt="Two people holding hands">
+        <img src="Photo2.jpg" alt="Warm sunset">
+        <img src="Photo3.jpg" alt="Sunlight through trees">
+      </div>
+
+      <div class="letter" id="letterText">Merry Christmas AGAIN MY LOVE!!
+
+I know nga late² nani gamay, but I wanted to make something special for you this Christmas.
+
+Thank you for being part of my life and for all the memories, laughs, and little moments we've shared. I hope your holiday is filled with warmth, happiness, and everything that makes you smile, AND to think sa nga we've already spent 5 Christmas together🥰
+
+I REALLY WISH THAT we will achieve our goal, our wishes, and the things we've always wanted like for me it's the motorcycle and for you it's the Iphone, I really can feel that we will soon achieve it, not now but soon. I'm also glad to hear that your mindset is like "Utang here and trabaho maayu para maka bayad" instead you have the same mindset as me "Save first, then buy" and I'm happy to know that🥹 makes me think just how lucky i am.
+
+That's all kay nasulti na nako ang uban through chat kani kay paapas rani MWAAA, and Buy niya tag sandal and strawberry for you niya hehe😘I love you po my wifey the broha.</div>
+      <p class="signature">Merry Christmas, with all my love. 🎁</p>
+      <button class="again" id="againBtn" type="button">Read it again</button>
+    </section>
+  </main>
+
+  <script>
+    const questionCard = document.getElementById("questionCard");
+    const messageCard = document.getElementById("messageCard");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const buttonArea = document.getElementById("buttonArea");
+    const hint = document.getElementById("hint");
+    const againBtn = document.getElementById("againBtn");
+
+    let noCount = 0;
+
+    function moveNoButton() {
+      noCount++;
+      // After a few attempts, keep the joke clear and point them toward Yes.
+      if (noCount >= 4) {
+        hint.textContent = "Yes nalang gud oa gyud🙄";
+      } else {
+        hint.textContent = "PRESS YES🎅";
+      }
+
+      const area = buttonArea.getBoundingClientRect();
+      const button = noBtn.getBoundingClientRect();
+      const maxX = Math.max(0, area.width - button.width);
+      const maxY = Math.max(0, area.height - button.height);
+
+      // Give the No button a little room to dodge without leaving the card.
+      buttonArea.style.minHeight = "110px";
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+    noBtn.addEventListener("touchstart", function(event) {
+      event.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+
+    yesBtn.addEventListener("click", function() {
+      questionCard.classList.add("hidden");
+      messageCard.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    againBtn.addEventListener("click", function() {
+      messageCard.classList.add("hidden");
+      questionCard.classList.remove("hidden");
+      noCount = 0;
+      hint.textContent = "";
+      noBtn.style.position = "";
+      noBtn.style.left = "";
+      noBtn.style.top = "";
+      buttonArea.style.minHeight = "64px";
+    });
+  </script>
+</body>
+</html>
